@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Pudim da Kasa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <div class="blur1"></div>
+  <div class="blur2"></div>
+
+  <div class="container-login">
+    <div class="card-login" id="cardLogin">
+
+      <div class="face front">
+        <header class="topo">
+          <h1>Área do Cliente</h1>
+          <p>Acesse sua conta para pedir agora.</p>
+        </header>
+        <div id="avisoCliente" class="aviso-erro"></div>
+        <form action="back/login_usuario.php" method="post">
+          <div class="input-group">
+            <label for="emailUsuario">E-mail</label>
+            <input type="email" name="email" id="emailUsuario" required placeholder="seu@email.com">
+          </div>
+          <div class="input-group">
+            <label for="senhaUsuario">Senha</label>
+            <input type="password" name="senha" id="senhaUsuario" required placeholder="••••••••">
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Entrar</button>
+            <button type="button" class="btn-secondary" onclick="alternarModo()">Sou Administrador</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="face back-face">
+        <header class="topo">
+          <h1>Painel Admin</h1>
+          <p>Acesso restrito para gerenciamento de produtos.</p>
+        </header>
+        <div id="avisoAdmin" class="aviso-erro"></div>
+        <form action="back/login_admin.php" method="post">
+          <div class="input-group">
+            <label for="usuarioAdmin">Usuário</label>
+            <input type="text" name="usuario" id="usuarioAdmin" required placeholder="admin">
+          </div>
+          <div class="input-group">
+            <label for="senhaAdmin">Senha</label>
+            <input type="password" name="senha" id="senhaAdmin" required placeholder="••••••••">
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Acessar Painel</button>
+            <button type="button" class="btn-secondary" onclick="alternarModo()">Voltar ao Cliente</button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
